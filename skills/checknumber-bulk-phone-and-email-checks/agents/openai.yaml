@@ -1,0 +1,7 @@
+interface:
+  display_name: "Checknumber Bulk Phone And Email Checks"
+  short_description: "CheckNumber.AI · Bulk phone and email checks"
+  default_prompt: "请用 $checknumber-bulk-phone-and-email-checks 筛选这份名单里已注册 WhatsApp 的号码，完成后直接给我结果文件和统计。"
+
+policy:
+  allow_implicit_invocation: true

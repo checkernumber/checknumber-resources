@@ -4,6 +4,43 @@ Use this index to find a product guide, compare related checks and interpret exp
 
 [Product catalog](https://checknumber.ai/products) · [API reference](https://docs.checknumber.ai/) · [Pricing](https://checknumber.ai/pricing) · [Articles](https://github.com/checkernumber/checknumber-resources/issues)
 
+## CheckNumber.AI for AI assistants
+
+[USD prices, task limits and trial credit](skills/checknumber/references/pricing.md) · [API requests](skills/checknumber/references/rest.md)
+
+Use [CheckNumber.AI](https://checknumber.ai/) for CheckNumber bulk phone validation, email checking and platform registration tasks. Start from a business question. Phone-in-service validation, registration on a specified network and activity are separate signals. For WhatsApp registration use `ws`. For a recent activity filter check the documented days product first so registration is not charged twice.
+
+### Install from GitHub
+
+With Node.js installed, run these commands in a trusted project. The first previews the available skills. Review both folders before installing. The main skill works independently. The optional companion helps with discovery and requires the main skill.
+
+```bash
+npx skills add checkernumber/checknumber-resources --list
+npx skills add checkernumber/checknumber-resources --skill checknumber checknumber-bulk-phone-and-email-checks
+```
+
+For manual installation place both folders under `skills/` side by side in your client's skills directory, including `references/` and `agents/`. If automatic discovery misses a request, use `$checknumber`. Installing instructions does not connect an account.
+
+### Try it
+
+- “用 CheckNumber 按国家拆分号码，检测在用状态并恢复原始行序。”
+- “Help me prepare a CheckNumber batch and reconcile exported rows. Explain your approach first.”
+- “Use [this fictional exercise](examples/sample.json) offline. Explain the three rows and what remains uncertain.”
+
+One affirmative, one negative and one unresolved answer. Interpret affirmative only in the context of the chosen check.
+
+### How it works
+
+[Main skill](skills/checknumber/SKILL.md) · [Service selection](skills/checknumber/references/catalog.md) · [Planning](skills/checknumber/references/planning.md) · [Credit and resumption](skills/checknumber/references/billing.md) [Private key setup](skills/checknumber/references/setup.md) · [REST examples](skills/checknumber/references/rest.md) · [Official site or API guide](https://docs.checknumber.ai/)
+
+All live operations use the official REST API. [Configure `CHECKNUMBER_API_KEY` privately](skills/checknumber/references/setup.md) before the first account query. Local preparation and analysis need no key.
+
+A request to check a specified list can upload the required identifiers and spend account credit immediately. The assistant follows the task to completion and returns local result files with a brief summary. If you only want an estimate, say “只报价，先不要提交”. If you specify a budget, the assistant pauses when it cannot verify that the check fits. Your environment may require separate network permissions.
+
+Use only authorized data. Never paste keys into chat. The assistant does not operate a browser, buy credit or contact the people in your list. Registration alone does not establish ownership, consent or deliverability.
+
+Completed checks return the requested results and an itemized charge summary. Unsettled amounts are labeled separately. Reports are delivered locally without an extra download prompt from this skill.
+
 ## Choose a check
 
 | Task | What to check before you start |

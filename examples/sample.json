@@ -1,0 +1,17 @@
+{
+  "type": "fictional offline exercise",
+  "rows": [
+    {
+      "row": 1,
+      "activated": "yes"
+    },
+    {
+      "row": 2,
+      "activated": "no"
+    },
+    {
+      "row": 3,
+      "activated": null
+    }
+  ]
+}
